@@ -1,0 +1,13 @@
+@if (loading()) {
+  <p>Caricamento…</p>
+} @else if (errore()) {
+  <p>{{ errore() }}</p>
+} @else {
+  @for (p of piloti(); track p.id) {
+    <div class="card">
+      <h3>{{ p.nome }}</h3>
+      <p>{{ p.valore_crediti | number:'1.0-2' }}</p>
+      <a [routerLink]="['/pilota', p.id]">Vedi dettaglio</a>
+    </div>
+  } @empty { <p>Nessun pilota</p> }
+}

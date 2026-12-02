@@ -12,6 +12,8 @@ export class PilotaService {
   getPiloti(): Observable<Pilota[]> {
     return this.http.get<Pilota[]>(this.url);
   }
-  // getPilota(id) lo aggiungerai nella sezione 7,
+  getPilota(id: number): Observable<Pilota> {
+  return this.http.get<Pilota>(`${this.url}/${id}`);
+  }
   // creaIscrizione(...) nella sezione 8
 }
