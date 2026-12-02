@@ -18,6 +18,7 @@ export class DettaglioPilota implements OnInit {
   pilota = signal<Pilota | null>(null);
   errore = signal('');
 
+  
   ngOnInit() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.service.getPilota(id).subscribe({
